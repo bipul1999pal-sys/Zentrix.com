@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zentrix | Innovation in Motion</title>
+
+    <link rel="icon" type="image/png" href="https://i.ibb.co/3LDD4gp/image-removebg-preview.png">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;600;700&family=Orbitron:wght@400;700;800;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+        
+    <style>
+        :root {
+            --clr-dark: #f0f0f2;
+            --clr-accent: #0070e0; 
+            --clr-gradient: linear-gradient(90deg, #00c8ff, #005eff);
+            --clr-text-dark: #222222;
+            --clr-bg-section: #e8e8eb;
+            --stp-blue: #0056b3;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Exo 2', sans-serif; }
+        body { background: var(--clr-dark); color: var(--clr-text-dark); line-height: 1.6; overflow-x: hidden;  scroll-behavior: smooth;}
+
+        /* Update or append these specific layout rules to your CSS panel */
+
+header {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    background: #ffffff; /* Prevents background content bleeds */
+}
+
+.main-nav {
+    background: #ffffff;
+    padding: 12px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* New structured layout helper for the brand branding group */
+.logo-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px; /* Smooth gap between emblem and wordmark */
+    text-decoration: none;
+}
+
+.logo-img {
+    height: 38px;
+    width: auto;
+    object-fit: contain;
+}
+
+.logo-text {
+    font-weight: 800; 
+    font-family: 'Orbitron', sans-serif; 
+    color: var(--stp-blue); 
+    font-size: 1.5rem; 
+    letter-spacing: 0.5px;
+}
+
+/* Cleans up spacing for nav list inline flow */
+.nav-links { 
+    display: flex; 
+    align-items: center; 
+    gap: 30px; 
+}
+        .nav-links a {text-decoration: none; color: #333; font-weight: 600; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; position: relative; padding-bottom: 5px; transition: color 0.3s ease;}
+        .nav-links a::after {content: ''; position: absolute; width: 0; height: 2px; bottom: 0; left: 0; background-color: var(--stp-blue); transition: width 0.4s ease;}
+        .nav-links a:hover {color: var(--stp-blue);}
+        .nav-links a:hover::after {width: 100%;}
+
+        .btn-signup {
+            background: #ff0000; color: white !important; padding: 10px 20px; border-radius: 4px;
+            font-weight: 600 !important; text-transform: uppercase; font-size: 13px !important;
+            cursor: pointer; border: none; animation: pulse 2s infinite;
+        }
+
+        .user-greeting { color: var(--stp-blue); font-weight: 700; font-size: 15px; display: none; }
+
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+        /* --- MOBILE HAMBURGER ICON STYLES --- */
+        .hamburger-menu {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 24px;
+            height: 18px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .hamburger-menu span {
+            width: 100%;
+            height: 3px;
+            background-color: var(--clr-text-dark);
+            border-radius: 2px;
+            transition: all 0.3s ease-in-out;
+        }
+
+        /* Animated states when mobile menu is active */
+        .hamburger-menu.active span:nth-child(1) {
+            transform: translateY(7.5px) rotate(45deg);
+        }
+        .hamburger-menu.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger-menu.active span:nth-child(3) {
+            transform: translateY(-7.5px) rotate(-45deg);
+        }
+
+        /* --- RESPONSIVE NAVIGATION BREAKPOINT --- */
+        @media (max-width: 768px) {
+            .hamburger-menu {
+                display: flex; /* Positions the 3 lines cleanly on the right side */
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 62px; /* Pulls right down below the boundary of header row */
+                left: 0;
+                width: 100%;
+                background: #ffffff;
+                flex-direction: column;
+                gap: 0;
+                padding: 0;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.05);
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+
+            .nav-links.active {
+                max-height: 400px; /* Expands open to reveal entire navigation workflow smoothly */
+                padding: 20px 0;
+            }
+
+            .nav-links a {
+                width: 100%;
+                text-align: center;
+                padding: 15px 0;
+            }
+
+            .nav-links a::after {
+                display: none; /* Disables underline effect in mobile panel */
+            }
+
+            .btn-signup {
+                margin-top: 15px;
+                width: 80%;
+                text-align: center;
+            }
+            
+            .user-greeting {
+                margin-top: 15px;
+                padding: 10px 0;
+            }
+
+            /* Stack Hero Buttons vertically on mobile views */
+            .hero-btns {
+                flex-direction: column;
+                gap: 15px !important;
+                width: 100%;
+                max-width: 300px; /* Keeps them neatly aligned and proportional */
+            }
+
+            .btn-primary, .btn-secondary {
+                text-align: center;
+                width: 100%;
+            }
+        }
+
+        /* AUTH MODAL */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: none; justify-content: center; align-items: center; z-index: 3000;
+        }
+        .modal-content { background: white; padding: 40px; border-radius: 12px; width: 100%; max-width: 400px; text-align: center; position: relative; }
+        .close-modal { position: absolute; top: 15px; right: 20px; font-size: 1.5rem; cursor: pointer; }
+        .auth-btn { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 6px; background: white; display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 600; cursor: pointer; }
+        .divider { margin: 20px 0; border-bottom: 1px solid #eee; position: relative; }
+        .divider span { background: white; padding: 0 10px; position: absolute; top: -10px; left: 50%; transform: translateX(-50%); font-size: 12px; color: #888; }
+
+        /* HERO */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            background: linear-gradient(90deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0) 100%), 
+                        url('https://i.ibb.co/whxrtgp3/hero-image.png') center/cover no-repeat;
+            padding: 0 8%;
+        }
+
+        .hero-content { max-width: 850px; text-align: left; }
+        .hero h1 { font-family: 'Orbitron', sans-serif; font-size: clamp(2.5rem, 6vw, 4.5rem); color: #ffffff; line-height: 1.1; margin-bottom: 20px; font-weight: 900; text-transform: uppercase; }
+        .hero p { font-size: 1.2rem; color: rgba(255, 255, 255, 0.8); margin-bottom: 35px; letter-spacing: 2px; text-transform: uppercase; font-weight: 300; }
+        .hero-btns { display: flex; gap: 20px; }
+        .btn-primary { background: #ffffff; color: #000; padding: 15px 40px; text-decoration: none; font-family: 'Orbitron', sans-serif; font-weight: 700; font-size: 0.8rem; letter-spacing: 2px; transition: 0.3s; border: 1px solid #ffffff; }
+        .btn-primary:hover { background: transparent; color: #ffffff; }
+        .btn-secondary { background: transparent; color: #ffffff; padding: 15px 40px; text-decoration: none; font-family: 'Orbitron', sans-serif; font-weight: 700; font-size: 0.8rem; letter-spacing: 2px; border: 1px solid rgba(255,255,255,0.5); transition: 0.3s; }
+        .btn-secondary:hover { border-color: #ffffff; background: rgba(255,255,255,0.1); }
+
+        /* FLEET CONTAINER (PREMIUM LIGHT REFRESH) */
+        .fleet-container {
+            padding: 100px 5% 60px;
+            background: #ffffff; /* Switched from signature black to clean premium white */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .section-header { text-align: center; margin-bottom: 40px; width: 100%; }
+        .modern-heading { font-family: 'Orbitron', sans-serif; font-size: clamp(1.8rem, 4vw, 3rem); text-transform: uppercase; letter-spacing: 4px; color: #111111; margin-bottom: 10px; font-weight: 900; }
+        .modern-heading span { color: #111111; border-bottom: 4px solid var(--stp-blue); }
+        .section-header p { color: #66666e; letter-spacing: 1px; font-size: 0.95rem; }
+
+        /* --- LAMBORGHINI CAR SELECTOR TABS (TOP NAVIGATION) --- */
+        .fleet-tabs-wrapper {
+            width: 100%;
+            max-width: 1200px;
+            margin-bottom: 50px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            overflow-x: auto;
+            white-space: nowrap;
+            scrollbar-width: none; /* Hide scrollbars */
+        }
+        .fleet-tabs-wrapper::-webkit-scrollbar { display: none; }
+
+        .fleet-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            padding-bottom: 15px;
+        }
+        @media(max-width: 768px) {
+            .fleet-tabs { justify-content: flex-start; padding: 0 20px 15px; }
+        }
+
+        .tab-trigger {
+            background: none;
+            border: none;
+            color: #8a8a93;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            cursor: pointer;
+            padding: 5px 0;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .tab-trigger:hover { color: #111111; }
+        .tab-trigger.active { color: #111111; }
+        
+        /* Chiseled underline effect for selected car */
+        .tab-trigger::after {
+            content: '';
+            position: absolute;
+            bottom: -16px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--stp-blue);
+            transform: scaleX(0);
+            transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .tab-trigger.active::after { transform: scaleX(1); }
+
+        /* --- LAMBORGHINI CONFIGURATOR SHOWCASE DISPLAY LAYOUT --- */
+        .showcase-display-area {
+            width: 100%;
+            max-width: 1300px;
+            min-height: 520px;
+            position: relative;
+        }
+
+        .lambo-display-card {
+            display: none; /* Hidden by default, activated via tab link indices */
+            grid-template-columns: 1.2fr 1fr;
+            align-items: center;
+            gap: 60px;
+            width: 100%;
+            opacity: 0;
+            transform: translateY(15px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .lambo-display-card.active {
+            display: grid;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 991px) {
+            .lambo-display-card {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                text-align: center;
+            }
+        }
+
+        /* Hero Image Layout Configurator Panel */
+        .lambo-showcase-visual {
+            position: relative;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* Hexagonal background grid mesh overlay updated for light theme */
+            background-image: radial-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 0);
+            background-size: 24px 24px;
+            padding: 40px 20px;
+        }
+        .lambo-showcase-visual img {
+            width: 100%;
+            max-width: 680px;
+            height: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 20px 30px rgba(0,0,0,0.15));
+            animation: floatIntense 4s ease-in-out infinite;
+        }
+
+        @keyframes floatIntense {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Right Content Panel Layout Specs */
+        .lambo-showcase-details {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px 0;
+        }
+        @media(max-width: 991px) {
+            .lambo-showcase-details { align-items: center; }
+        }
+
+        .lambo-meta-title {
+            font-size: 0.85rem;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 4px;
+            color: var(--stp-blue);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .lambo-car-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4.2rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            color: #111111;
+            line-height: 1;
+            letter-spacing: -1px;
+            margin-bottom: 15px;
+        }
+
+        .lambo-car-desc {
+            font-family: 'Inter', sans-serif;
+            color: #4a4a52;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 35px;
+            max-width: 460px;
+        }
+
+        .lambo-action-wrapper {
+            display: flex;
+            gap: 20px;
+            width: 100%;
+            max-width: 460px;
+        }
+        @media(max-width: 480px) {
+            .lambo-action-wrapper { flex-direction: column; gap: 12px; }
+        }
+
+        /* Aggressive Button Implementations adapted for Light Theme */
+        .btn-lambo-solid {
+            flex: 1;
+            padding: 16px 30px;
+            background-color: #111111; /* Aggressive dark solid button for high contrast against light bg */
+            color: #ffffff;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 800;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        .btn-lambo-solid:hover {
+            background-color: var(--stp-blue);
+            box-shadow: 0 10px 25px rgba(0, 86, 179, 0.2);
+        }
+
+        .btn-lambo-outline {
+            flex: 1;
+            padding: 16px 30px;
+            background-color: transparent;
+            color: #111111;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: 1px solid rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        .btn-lambo-outline:hover {
+            border-color: #111111;
+            background: rgba(0, 0, 0, 0.03);
+        }
+
+        /* MAINTENANCE */
+        .maintenance-section { padding: 100px 5%; background: #fff; text-align: center;  align-items: right;}
+        .maintenance-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; width:fit-content; margin: 0 auto;}
+        .m-card { padding: 40px; background: var(--clr-dark); border-radius: 20px; transition: 0.3s; border: 2px solid transparent; }
+        .m-card:hover { transform: translateY(-5px); border-color: var(--clr-accent); }
+        .m-icon { font-size: 2.5rem; margin-bottom: 20px; }
+
+        /* CONTACT */
+        .contact-section { padding: 100px 5%; background: var(--clr-bg-section); }
+        .contact-wrapper { max-width: 800px; margin: 0 auto; }
+        .modern-form { display: flex; flex-direction: column; gap: 20px; }
+        .form-group { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .modern-form input, .modern-form textarea { width: 100%; padding: 15px 20px; border: 1px solid #ccc; border-radius: 12px; outline: none; }
+        .btn-submit { padding: 18px; background: var(--clr-gradient); color: white; border: none; border-radius: 12px; font-weight: 700; font-family: 'Orbitron', sans-serif; cursor: pointer; text-transform: uppercase; }
+
+        /* --- MODERN PREMIUM FOOTER STYLES --- */
+.modern-footer {
+    background: #0b0b0c;
+    color: #ffffff;
+    padding: 80px 0 30px 0;
+    font-family: 'Inter', sans-serif;
+    position: relative;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Subtle glowing accent line on top of footer */
+.footer-overlay-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--stp-blue), transparent);
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 5%;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 50px;
+    margin-bottom: 60px;
+}
+
+.footer-col h4 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+    color: #ffffff;
+    position: relative;
+}
+
+/* Elegant animated underline for headers */
+.footer-col h4::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 30px;
+    height: 2px;
+    background-color: var(--stp-blue);
+}
+
+/* Brand Column styling */
+.brand-col .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.brand-col .footer-logo span {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 800;
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+    color: #ffffff;
+}
+
+.brand-tagline {
+    color: #8a8a93;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    max-width: 320px;
+}
+
+/* Utility Links & Lists */
+.footer-links, .team-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li, .team-list li {
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    color: #8a8a93;
+    transition: all 0.3s ease;
+}
+
+.footer-links a {
+    color: #8a8a93;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--clr-accent);
+    padding-left: 5px;
+}
+
+/* Soft hover effect for team names */
+.team-list li:hover {
+    color: #ffffff;
+    transform: translateX(3px);
+}
+
+/* Social Media Badges */
+.social-links {
+    display: flex;
+    gap: 15px;
+}
+
+.social-links a {
+    width: 38px;
+    height: 38px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8a8a93;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+}
+
+.social-links a:hover {
+    background: var(--stp-blue);
+    color: #ffffff;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 86, 179, 0.3);
+}
+
+/* Footer Bottom Bar */
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: #66666e;
+}
+
+.footer-bottom-links a {
+    color: #66666e;
+    text-decoration: none;
+    margin-left: 20px;
+    transition: color 0.3s ease;
+}
+
+.footer-bottom-links a:hover {
+    color: #ffffff;
+}
+
+/* Responsive Grid Adaptation */
+@media (max-width: 768px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    .footer-bottom {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    .footer-bottom-links {
+        margin-top: 5px;
+    }
+    .footer-bottom-links a {
+        margin: 0 10px;
+    }
+}
+        @media (max-width: 900px) {
+            .form-group { grid-template-columns: 1fr; }
+        }
+
+        
+    </style>
+</head>
+<body>
+
+    <header>
+    <nav class="main-nav">
+        <a href="#" class="logo-wrapper">
+            <img src="https://i.ibb.co/3LDD4gp/image-removebg-preview.png" alt="Zentrix-logo" class="logo-img">
+            <span class="logo-text">Zentrix</span>
+        </a>
+        
+        <div class="hamburger-menu" id="hamburgerMenu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="nav-links" id="navLinks">
+            <a href="#">Home</a>
+            <a href="#fleet">Fleet</a>
+            <a href="#maintenance">Services</a>
+            <a href="#contact">Contact</a>
+            <button class="btn-signup" id="signupBtn">Sign Up</button>
+            <span class="user-greeting" id="userGreeting">Welcome</span>
+        </div>
+    </nav>
+</header>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">×</span>
+            <h2 style="margin-bottom: 20px;">Join Zentrix</h2>
+            <button class="auth-btn" onclick="simulateSignup('Google User')">
+                <img src="https://www.gstatic.com/images/branding/product/1x/gsa_512dp.png" width="20" alt="Google"> Sign up with Google
+            </button>
+            <button class="auth-btn" onclick="simulateSignup('Microsoft User')">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" width="20" alt="Microsoft"> Sign up with Microsoft
+            </button>
+            <div class="divider"><span>OR</span></div>
+            <input type="email" id="emailInput" placeholder="name@company.com" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px;">
+            <button class="auth-btn" style="background: var(--stp-blue); color: white; border: none; margin-top: 15px;" onclick="simulateSignup(document.getElementById('emailInput').value)">Continue</button>
+        </div>
+    </div>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p>Innovation In Motion</p>
+            <h1>Zentrix<br>-INDIA</h1>
+            <div class="hero-btns">
+                <a href="#fleet" class="btn-primary">DISCOVER FLEET</a>
+                <a href="#contact" class="btn-secondary">RESERVE NOW</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="fleet" class="fleet-container">
+        <div class="section-header">
+            <h2 class="modern-heading">The <span>Fleet</span></h2>
+            <p>Sustainable Performance &amp; Autonomous Excellence.</p>
+        </div>
+
+        <div class="fleet-tabs-wrapper">
+            <div class="fleet-tabs">
+                    <button class="tab-trigger active" onclick="switchLamboTab(0)">Zenith</button>
+                    <button class="tab-trigger" onclick="switchLamboTab(1)">Aero</button>
+                    <button class="tab-trigger" onclick="switchLamboTab(2)">Sport</button>
+                    <button class="tab-trigger" onclick="switchLamboTab(3)">AuraX</button>
+                    <button class="tab-trigger" onclick="switchLamboTab(4)">Lantino V1</button>
+                    <button class="tab-trigger" onclick="switchLamboTab(5)">E-Prime</button>
+                    <button class="tab-trigger" onclick="switchLamboTab(6)">Hunter</button>
+                    <button class="tab-trigger" onclick="switchLamboTab(7)">Wings</button>
+                    <button class="tab-trigger" onclick="switchLamboTab(8)">X10R M</button>
+            </div>
+        </div>
+
+        <div class="showcase-display-area">
+            
+            <div class="lambo-display-card active">
+                <div class="lambo-showcase-visual">
+                    <img src="https://i.ibb.co/6RLSZ6gD/image-1.png" alt="Zenith">
+                </div>
+                <div class="lambo-showcase-details">
+                    <span class="lambo-meta-title">Configurator Model</span>
+                    <h3 class="lambo-car-title">Zenith</h3>
+                    <p class="lambo-car-desc">Next-GEN Hyper car: Limitless performance.</p>
+                    <div class="lambo-action-wrapper">
+                        <button class="btn-lambo-solid" onclick="reserve('Zenith')">Reserve Vehicle</button>
+                        <button class="btn-lambo-outline">₹2.10 Cr</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lambo-display-card">
+                <div class="lambo-showcase-visual">
+                    <img src="https://i.ibb.co/kVFzjFqZ/image-2.png" alt="Aero">
+                </div>
+                <div class="lambo-showcase-details">
+                    <span class="lambo-meta-title">Configurator Model</span>
+                    <h3 class="lambo-car-title">Aero</h3>
+                    <p class="lambo-car-desc">Strikes away the air.</p>
+                    <div class="lambo-action-wrapper">
+                        <button class="btn-lambo-solid" onclick="reserve('Aero')">Reserve Vehicle</button>
+                        <button class="btn-lambo-outline">₹1.10 Cr</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lambo-display-card">
+                <div class="lambo-showcase-visual">
+                    <img src="https://i.ibb.co/CpCpj0sp/image-3.png" alt="Sport">
+                </div>
+                <div class="lambo-showcase-details">
+                    <span class="lambo-meta-title">Configurator Model</span>
+                    <h3 class="lambo-car-title">Sport</h3>
+                    <p class="lambo-car-desc">Fast, Powerful and Luxurious</p>
+                    <div class="lambo-action-wrapper">
+                        <button class="btn-lambo-solid" onclick="reserve('Sport')">Reserve Vehicle</button>
+                        <button class="btn-lambo-outline">₹45 Lakh</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lambo-display-card">
+                <div class="lambo-showcase-visual">
+                    <img src="https://i.ibb.co/7dd5Jp1F/image-4.png" alt="AuraX">
+                </div>
+                <div class="lambo-showcase-details">
+                    <span class="lambo-meta-title">Configurator Model</span>
+                    <h3 class="lambo-car-title">AuraX</h3>
+                    <p class="lambo-car-desc">Attracted Look</p>
+                    <div class="lambo-action-wrapper">
+                        <button class="btn-lambo-solid" onclick="reserve('AuraX')">Reserve Vehicle</button>
+                        <button class="btn-lambo-outline">₹25 Lakh</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lambo-display-card">
+                <div class="lambo-showcase-visual">
+                    <img src="https://i.ibb.co/LXcLJ0wF/Lantino-V1.jpg" alt="Lantino">
+                </div>
+                <div class="lambo-showcase-details">
+                    <span class="lambo-meta-title">Configurator Model</span>
+                    <h3 class="lambo-car-title">Lantino V1</h3>
+                    <p class="lambo-car-desc">Available for all</p>
+                    <div class="lambo-action-wrapper">
+                        <button class="btn-lambo-solid" onclick="reserve('Lantino V1')">Reserve Vehicle</button>
+                        <button class="btn-lambo-outline">₹4.99 Lakh</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lambo-display-card">
+                <div class="lambo-showcase-visual">
+                    <img src="https://i.ibb.co/N67hgQJs/E-prime.jpg" alt="E-Prime">
+                </div>
+                <div class="lambo-showcase-details">
+                    <span class="lambo-meta-title">Configurator Model</span>
+                    <h3 class="lambo-car-title">E-PRIME</h3>
+                    <p class="lambo-car-desc">Electronic Performance</p>
+                    <div class="lambo-action-wrapper">
+                        <button class="btn-lambo-solid" onclick="reserve('E-Prime')">Reserve Vehicle</button>
+                        <button class="btn-lambo-outline">₹30 Lakh</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lambo-display-card">
+                <div class="lambo-showcase-visual">
+                    <img src="https://i.ibb.co/twg99qMS/hunter.jpg" alt="Hunter">
+                </div>
+                <div class="lambo-showcase-details">
+                    <span class="lambo-meta-title">Configurator Model</span>
+                    <h3 class="lambo-car-title">Hunter SUV</h3>
+                    <p class="lambo-car-desc">Dominant geometric profile built for raw versatile control over multi-terrain architectures.</p>
+                    <div class="lambo-action-wrapper">
+                        <button class="btn-lambo-solid" onclick="reserve('Hunter')">Reserve Vehicle</button>
+                        <button class="btn-lambo-outline">₹48 Lakh</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lambo-display-card">
+                <div class="lambo-showcase-visual">
+                    <img src="https://i.ibb.co/NdjFKJk8/wings.jpg" alt="Wings">
+                </div>
+                <div class="lambo-showcase-details">
+                    <span class="lambo-meta-title">Configurator Model</span>
+                    <h3 class="lambo-car-title">Aerolux Wings</h3>
+                    <p class="lambo-car-desc">High-speed aerospace dynamic stabilizing profile designed for unparalleled track precision.</p>
+                    <div class="lambo-action-wrapper">
+                        <button class="btn-lambo-solid" onclick="reserve('Wings')">Reserve Vehicle</button>
+                        <button class="btn-lambo-outline">₹62 Lakh</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lambo-display-card">
+                <div class="lambo-showcase-visual">
+                    <img src="https://i.ibb.co/27Lm6G1G/x10rm.jpg" alt="X10R M">
+                </div>
+                <div class="lambo-showcase-details">
+                    <span class="lambo-meta-title">Configurator Model</span>
+                    <h3 class="lambo-car-title">X10R M Series</h3>
+                    <p class="lambo-car-desc">Ultimate hypercar configuration utilizing advanced multi-link suspension and visual balance setups.</p>
+                    <div class="lambo-action-wrapper">
+                        <button class="btn-lambo-solid" onclick="reserve('X10R M')">Reserve Vehicle</button>
+                        <button class="btn-lambo-outline">₹1.40 Cr</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="maintenance" class="maintenance-section">
+        <div class="section-header">
+            <h2 class="modern-heading">Precision <span>Service</span></h2>
+            <p>Next-gen maintenance for the autonomous era.</p>
+        </div>
+        <div class="maintenance-container">
+            <div class="m-card">
+                <div class="m-icon"><img src="https://i.ibb.co/hJd1RR03/battery.png" alt=""></div>
+                <h4>Battery Health & Quality</h4>
+                <p>Deep-cycle diagnostics and cell balancing with Guaranteed and warranted battery quality.</p></div>
+            <div class="m-card">
+                <div class="m-icon"><img src="https://i.ibb.co/8n4N56Nz/performance.png" alt=""></div>
+                <h4>Performance</h4>
+                <p>Real-time software optimization via satellite.</p></div>
+            <div class="m-card">
+                <div class="m-icon"><img src="https://i.ibb.co/3yZ8cgh1/care.png" alt=""></div>
+                <h4>Great Care</h4>
+                <p>Modification and service at your nearest branch.</p></div>
+            <div class="m-card">
+                <div class="m-icon"><img src="https://i.ibb.co/rgt0RN4/safety-security.png" alt="" height="150px"></div>
+                <h4>Safety & Security</h4>
+                <p>System and Hardware Security. Safety arangements with customer care.</p></div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="section-header"><h2 class="modern-heading">Reserve <span>Now</span></h2></div>
+        <div class="contact-wrapper">
+            <form class="modern-form">
+                <div class="form-group"><input type="text" placeholder="Name" required><input type="email" placeholder="Email" required></div>
+                <textarea placeholder="Message" rows="5"></textarea>
+                <button type="submit" class="btn-submit">Submit Reservation</button>
+            </form>
+        </div>
+    </section>
+
+
+    <footer class="modern-footer">
+    <div class="footer-overlay-line"></div>
+    <div class="footer-container">
+        <div class="footer-grid">
+            <div class="footer-col brand-col">
+                <div class="footer-logo">
+                    <img src="https://i.ibb.co/3LDD4gp/image-removebg-preview.png" alt="Zentrix-logo" height="35px">
+                    <span>Zentrix</span>
+                </div>
+                <p class="brand-tagline">Pushing the boundaries of sustainable performance and autonomous excellence across India.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Twitter"><span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" style="display: inline-block; vertical-align: middle;">
+  <path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.055-4.425 5.055H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/>
+</svg></span></a>
+
+                    <a href="#" aria-label="LinkedIn"><span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" style="display: inline-block; vertical-align: middle;">
+  <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/>
+</svg></span></a>
+
+                    <a href="#" aria-label="Instagram"><span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" style="display: inline-block; vertical-align: middle;">
+  <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.999 0zm-.08 1.44h.08c2.113 0 2.36.007 3.194.046.77.035 1.188.164 1.466.273.369.144.633.314.91.592s.448.54.592.91c.109.278.238.696.273 1.466.039.833.047 1.08.047 3.194s-.008 2.36-.046 3.194c-.035.77-.164 1.188-.273 1.466a2.5 2.5 0 0 1-.592.91 2.5 2.5 0 0 1-.91.592c-.278.109-.696.238-1.466.273-.833.039-1.08.047-3.194.047s-2.36-.008-3.194-.046c-.77-.035-1.188-.164-1.466-.273a2.5 2.5 0 0 1-.91-.592 2.5 2.5 0 0 1-.592-.91c-.109-.278-.238-.696-.273-1.466-.039-.833-.047-1.08-.047-3.194s.007-2.36.046-3.194c.035-.77.164-1.188.273-1.466.144-.369.314-.633.592-.91s.54-.448.91-.592c.278-.109.696-.238 1.466-.273.833-.039 1.08-.047 3.194-.047zm0 2.449a4.11 4.11 0 1 0 0 8.219 4.11 4.11 0 0 0 0-8.219zm0 6.77a2.66 2.66 0 1 1 0-5.32 2.66 2.66 0 0 1 0 5.32zm4.315-6.851a.96.96 0 1 0 0-1.92.96.96 0 0 0 0 1.92z"/>
+</svg></span></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#fleet">Our Fleet</a></li>
+                    <li><a href="#maintenance">Services</a></li>
+                    <li><a href="#contact">Reservations</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Expert Team</h4>
+                <ul class="team-list">
+                    <li>Ishan Mondal</li>
+                    <li>Mayukh Ghosh</li>
+                    <li>Rhishi Roy</li>
+                    <li>Riyan Karmakar</li>
+                    <li>Joshan Mallick</li>
+                    <li>Rajdeep Baidya</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&reg; 2026 Zentrix Motors. All Rights Reserved. Innovation in Motion.</p>
+            <div class="footer-bottom-links"><a href="#">Privacy Policy</a>     <a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+    <script>
+        /* AUTH & UI LOGIC */
+        const signupBtn = document.getElementById('signupBtn');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const closeModal = document.getElementById('closeModal');
+
+        signupBtn.onclick = () => {
+            modalOverlay.style.display = 'flex';
+            // Auto close mobile drawer if open when clicking signup
+            document.getElementById('navLinks').classList.remove('active');
+            document.getElementById('hamburgerMenu').classList.remove('active');
+        };
+        closeModal.onclick = () => modalOverlay.style.display = 'none';
+
+        function simulateSignup(id) {
+            if(!id) return;
+            signupBtn.style.display = 'none';
+            document.getElementById('userGreeting').innerText = `Hello, ${id.split('@')[0]}`;
+            document.getElementById('userGreeting').style.display = 'block';
+            modalOverlay.style.display = 'none';
+        }
+
+        /* --- MOBILE INTERACTIVE MENU DRIVER --- */
+        const hamburgerMenu = document.getElementById('hamburgerMenu');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburgerMenu.onclick = () => {
+            hamburgerMenu.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        };
+
+        // Close drawer automatically when clicking any page hyperlink
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.onclick = () => {
+                hamburgerMenu.classList.remove('active');
+                navLinks.classList.remove('active');
+            };
+        });
+
+        /* --- LAMBORGHINI INTERACTIVE TAB SELECTOR MECHANISM --- */
+        function switchLamboTab(index) {
+            // Remove active classes from all tab buttons
+            const tabs = document.querySelectorAll('.tab-trigger');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Hide all car display layouts
+            const displays = document.querySelectorAll('.lambo-display-card');
+            displays.forEach(display => {
+                display.classList.remove('active');
+            });
+            
+            // Activate target triggers and panels
+            tabs[index].classList.add('active');
+            displays[index].classList.add('active');
+        }
+
+        /* RESERVATION SYSTEM LOGIC */
+        function reserve(car) {
+            const messageField = document.querySelector('.modern-form textarea');
+            const contactSection = document.getElementById('contact');
+            
+            if (messageField && contactSection) {
+                messageField.value = `I would like to reserve the ${car}. Please contact me with availability and pricing details.`;
+                contactSection.scrollIntoView({ behavior: 'smooth' });
+                messageField.focus();
+            }
+        }
+
+        document.querySelector('.modern-form').addEventListener('submit', function(e) {
+            e.preventDefault(); 
+            
+            const nameInput = this.querySelector('input[type="text"]');
+            const emailInput = this.querySelector('input[type="email"]');
+            const messageInput = this.querySelector('textarea');
+            
+            const reservationData = {
+                name: nameInput.value.trim(),
+                email: emailInput.value.trim(),
+                message: messageInput.value.trim(),
+                timestamp: new Date().toISOString()
+            };
+            
+            let currentReservations = JSON.parse(localStorage.getItem('td_reservations')) || [];
+            currentReservations.push(reservationData);
+            localStorage.setItem('td_reservations', JSON.stringify(currentReservations));
+            
+            alert("Reservation Successful!");
+            this.reset();
+        });
+    </script>
+
+<script
+  src='https://cdn.jotfor.ms/agent/embedjs/019e368d0e4d750287e1fa491fb4c4493c10/embed.js?autoOpenChatIn=1&align=right'>
+</script>
+
+</body>
+</html>
